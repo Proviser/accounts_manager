@@ -1,3 +1,5 @@
 @echo off
 cd /d "%~dp0"
-start "" "%LOCALAPPDATA%\Programs\Python\Python312\pythonw.exe" app_qt.py
+where pythonw >nul 2>nul && (start "" pythonw app_qt.py & exit /b)
+where pyw >nul 2>nul && (start "" pyw app_qt.py & exit /b)
+start "" python app_qt.py

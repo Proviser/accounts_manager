@@ -18,6 +18,7 @@
 
 ## ✨ Возможности
 
+- 🔑 **Коды 2FA (TOTP)** прямо в карточке аккаунта
 - 🔒 **Зашифрованное хранилище** — Fernet (AES-128-CBC + HMAC-SHA256), ключ из мастер-пароля через PBKDF2-SHA256, 600 000 итераций
 - 🧠 **Без облака** — все данные хранятся только локально в `%APPDATA%\MyAccounts`
 - ⌨️ **Глобальная горячая клавиша** `Ctrl + Alt + P` — мгновенно показать виджет
@@ -30,9 +31,22 @@
 
 ## 📸 Скриншоты
 
-> _Добавьте скриншоты в папку `docs/` и раскомментируйте строку ниже._
+<p align="center">
+  <img src="docs/main_dark.png" width="820" alt="Главное окно, тёмная тема"/>
+</p>
 
-<!-- ![Главное окно](docs/main.png) -->
+<table>
+  <tr>
+    <td align="center"><img src="docs/main_light.png" width="420" alt="Светлая тема"/><br/><sub>Светлая тема</sub></td>
+    <td align="center"><img src="docs/widget.png" width="200" alt="Виджет быстрого доступа"/><br/><sub>Виджет · <code>Ctrl + Alt + P</code></sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/generator.png" width="300" alt="Генератор паролей"/><br/><sub>Генератор паролей</sub></td>
+    <td align="center"><img src="docs/login.png" width="300" alt="Вход по мастер-паролю"/><br/><sub>Вход по мастер-паролю</sub></td>
+  </tr>
+</table>
+
+> На скриншотах демонстрационные данные.
 
 ## 🚀 Установка и запуск
 
@@ -43,7 +57,7 @@ pip install -r requirements.txt
 python app_qt.py
 ```
 
-Или двойной клик по `start.bat` (запуск без консоли через `pythonw`).
+Или двойной клик по `start.bat` (запуск без консоли через `pythonw`, нужен Python 3.10+ в `PATH`).
 
 Флаг `--tray` запускает приложение сразу свёрнутым в трей.
 
@@ -59,11 +73,12 @@ python app_qt.py
 | `quick_widget.py` | Виджет быстрого доступа |
 | `theme.py`, `ui_common.py`, `icon.py` | Темы, общие элементы UI, иконка |
 | `old/` | Первая версия на Tkinter (архив) |
+| `docs/` | Скриншоты для README |
 
 ## 🛡 Безопасность
 
 - Мастер-пароль нигде не сохраняется
-- Файл `accounts.vault` исключён из репозитория через `.gitignore`
+- Хранилище лежит в `%APPDATA%\MyAccounts\accounts.vault`, а файлы `*.vault` исключены из репозитория через `.gitignore`
 - Если забыть мастер-пароль, данные не восстановить. Это сделано специально.
 
 ## 📄 Лицензия
