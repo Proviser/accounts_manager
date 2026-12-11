@@ -1,0 +1,21 @@
+# Личные данные — никогда не публиковать
+*.vault
+settings.json
+import_pending.txt
+*.txt
+!requirements.txt
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+build/
+dist/
+*.spec
+
+# OS / IDE
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
